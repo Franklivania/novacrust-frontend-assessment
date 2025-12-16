@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+:root {
+  --font-outfit: 'Outfit', sans-serif;
+  --font-instrument-sans: 'Instrument Sans', sans-serif;
+  --font-instrument-italic: 'Instrument Sans', sans-serif, italic;
+  --font-clash-display: 'Clash Display', sans-serif;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('./assets/fonts/Outfit.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('./assets/fonts/InstrumentSans.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('./assets/fonts/InstrumentSans-Italic.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('./assets/fonts/ClashDisplay.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@theme {
+  --color-primary: #013941;
+  --font-outfit: var(--font-outfit);
+  --font-instrument-sans: var(--font-instrument-sans);
+  --font-instrument-italic: var(--font-instrument-italic);
+  --font-clash: var(--font-clash-display);
+}
+
+html, body {
+  h1 {@apply text-3xl font-bold;}
+  h2 {@apply text-2xl font-bold;}
+  h3 {@apply text-xl font-bold;}
+  h4 {@apply text-lg font-bold;}
+  h5 {@apply text-base font-bold;}
+  h6 {@apply text-xs font-bold;}
+  p {@apply text-base font-normal;}
+  a {@apply text-base font-normal;}
+  button {@apply text-base font-normal cursor-pointer;}
+}
+
+/* Hide scrollbar for any element */
+.scrollbar-none {
+  overflow: auto;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none; /* Hides scrollbar in WebKit browsers */
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none; /* Hides scrollbar in IE and Edge */
+  scrollbar-width: none; /* Hides scrollbar in Firefox */
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
