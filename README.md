@@ -1,73 +1,87 @@
-# React + TypeScript + Vite
+# Novacrust Frontend Assessment
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A cryptocurrency conversion application built with React and TypeScript. The application allows users to convert between various cryptocurrencies and fiat currencies, with support for multiple conversion pairs including ETH, USDT, NGN, USD, CELO, TON, and BNB.
 
-Currently, two official plugins are available:
+## Technologies Used
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React** - UI framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **React Router** - Client-side routing
+- **Zod** - Schema validation
+- **Class Variance Authority** - Component variant management
+- **Iconify React** - Icon library
+- **ESLint** - Code linting
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Crypto to Cash conversion interface with real-time amount calculation
+- Multiple conversion pairs (ETH-NGN, USDT-CELO, USDT-TON, USDT-BNB, USDT-NGN, USDT-USD, ETH-USD, USDT-ETH)
+- Form validation for transaction inputs
+- Payment method selection (Pay From / Pay To)
+- Responsive design with mobile and desktop layouts
+- Success page after transaction submission
+- Coming soon pages for Cash to Crypto and Crypto to Flat Loan features
 
-## Expanding the ESLint configuration
+## Setup Instructions
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+   or if using bun:
+   ```bash
+   bun install
+   ```
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   or
+   ```bash
+   bun run dev
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+3. Build for production:
+   ```bash
+   npm run build
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+4. Preview production build:
+   ```bash
+   npm run preview
+   ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+5. Run linter:
+   ```bash
+   npm run lint
+   ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Running Directives
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Development: `npm run dev` or `bun dev`
+
+The application will be available at `http://localhost:5173` (or the port Vite assigns) when running the dev server.
+
+## Assumptions and Trade-offs
+
+1. **Static Conversion Rates**: Conversion rates are defined as constants in `src/types/conversions.tsx` to enable standalone functionality without requiring a backend API.
+
+2. **Simulated Transaction Flow**: Transaction submission includes a simulated 1-second delay to demonstrate the loading state and user feedback flow.
+
+3. **Zod Validation**: Form validation is implemented using Zod for type-safe schema validation that integrates seamlessly with TypeScript, ensuring data integrity at the form level.
+
+4. **Static Payment Options**: Payment method options are defined as static data to showcase the UI structure and selection flow.
+
+5. **Coming Soon Features**: The "Cash to Crypto" and "Crypto to Flat Loan" features display "Coming Soon" pages with email collection forms.
+
+6. **Stateless Form Design**: Form data is not persisted across page refreshes or navigation.
+
+7. **Type-Safe Conversion System**: A comprehensive type system is implemented for conversion pairs using TypeScript, ensuring compile-time safety for all currency conversions and preventing invalid conversion combinations.
+
+8. **Component-Based Architecture**: UI components are built as reusable, composable modules (atoms, UI primitives) to promote maintainability and consistency across the application.
+
+9. **Responsive Design Priority**: The application is designed mobile-first with responsive breakpoints, ensuring optimal user experience across all device sizes.
+
+10. **Accessibility Considerations**: Basic accessibility features are implemented including ARIA labels, semantic HTML, and keyboard navigation support to improve usability for all users.
